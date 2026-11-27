@@ -32,7 +32,7 @@ public struct Block: Identifiable, Codable, Equatable, Sendable {
         self.y = y
         self.width = width
         self.height = height
-        self.direction = direction ?? (width > height ? .horizontal : (height > width ? .vertical : .all))
+        self.direction = direction ?? .all
         self.symbol = symbol
         self.isEscaped = isEscaped
         self.escapeProgress = escapeProgress

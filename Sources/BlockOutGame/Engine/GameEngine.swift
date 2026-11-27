@@ -310,10 +310,11 @@ public final class GameEngine: ObservableObject {
         var escaped = false
         var escapeSide: ExitSide? = nil
 
-        let escapeSensitivity: Float = 0.20
+        let escapeSensitivity: Float = 0.40
+        let isHorizontalMove = abs(deltaCellsX) >= abs(deltaCellsY)
 
         // Check horizontal movement
-        if block.direction.canMoveHorizontal {
+        if isHorizontalMove && block.direction.canMoveHorizontal {
             if (forceEscape || deltaCellsX <= -escapeSensitivity || isFling) && limits.canEscapeLeft && deltaCellsX < 0 {
                 escaped = true
                 escapeSide = .left
@@ -330,10 +331,8 @@ public final class GameEngine: ObservableObject {
                 let targetX = Float(curX) + deltaCellsX
                 newX = max(limits.minXOnBoard, min(Int(round(targetX)), limits.maxXOnBoard))
             }
-        }
-
-        // Check vertical movement
-        if block.direction.canMoveVertical && !escaped {
+        } else if !isHorizontalMove && block.direction.canMoveVertical {
+            // Check vertical movement
             if (forceEscape || deltaCellsY <= -escapeSensitivity || isFling) && limits.canEscapeTop && deltaCellsY < 0 {
                 escaped = true
                 escapeSide = .top

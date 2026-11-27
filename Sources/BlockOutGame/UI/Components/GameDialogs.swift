@@ -247,6 +247,8 @@ public struct SettingsDialog: View {
     public let onSoundToggle: (Bool) -> Void
     public let onMusicToggle: (Bool) -> Void
     public let onHapticToggle: (Bool) -> Void
+    public let onRestart: (() -> Void)?
+    public let onHome: (() -> Void)?
     public let onDismiss: () -> Void
 
     public init(
@@ -256,6 +258,8 @@ public struct SettingsDialog: View {
         onSoundToggle: @escaping (Bool) -> Void,
         onMusicToggle: @escaping (Bool) -> Void,
         onHapticToggle: @escaping (Bool) -> Void,
+        onRestart: (() -> Void)? = nil,
+        onHome: (() -> Void)? = nil,
         onDismiss: @escaping () -> Void
     ) {
         self.soundEnabled = soundEnabled
@@ -264,6 +268,8 @@ public struct SettingsDialog: View {
         self.onSoundToggle = onSoundToggle
         self.onMusicToggle = onMusicToggle
         self.onHapticToggle = onHapticToggle
+        self.onRestart = onRestart
+        self.onHome = onHome
         self.onDismiss = onDismiss
     }
 
@@ -271,7 +277,7 @@ public struct SettingsDialog: View {
         ZStack {
             Color.black.opacity(0.65).ignoresSafeArea()
 
-            VStack(spacing: 18) {
+            VStack(spacing: 16) {
                 Text("SETTINGS")
                     .font(.system(size: 22, weight: .black, design: .rounded))
                     .foregroundColor(.white)
@@ -281,10 +287,42 @@ public struct SettingsDialog: View {
                     settingToggle(title: "Music", icon: "music.note", isOn: musicEnabled, toggle: onMusicToggle)
                     settingToggle(title: "Haptic Feedback", icon: "iphone.radiowaves.left.and.right", isOn: hapticEnabled, toggle: onHapticToggle)
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, 6)
+
+                if onRestart != nil || onHome != nil {
+                    HStack(spacing: 12) {
+                        if let restart = onRestart {
+                            Button(action: restart) {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "arrow.counterclockwise")
+                                    Text("Restart")
+                                }
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(Capsule().fill(Color.white.opacity(0.12)))
+                            }
+                        }
+
+                        if let home = onHome {
+                            Button(action: home) {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "house.fill")
+                                    Text("Home")
+                                }
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(Capsule().fill(Color.white.opacity(0.12)))
+                            }
+                        }
+                    }
+                }
 
                 Button(action: onDismiss) {
-                    Text("DONE")
+                    Text("RESUME")
                         .font(.system(size: 15, weight: .black, design: .rounded))
                         .foregroundColor(.black)
                         .frame(maxWidth: .infinity)

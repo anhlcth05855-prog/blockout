@@ -13,8 +13,8 @@ public enum LevelRepository {
             gridWidth: 5,
             gridHeight: 5,
             blocks: [
-                Block(id: "b1", color: .blue, x: 1, y: 0, width: 1, height: 3, direction: .vertical),
-                Block(id: "b2", color: .red, x: 3, y: 2, width: 1, height: 3, direction: .vertical)
+                Block(id: "b1", color: .blue, x: 1, y: 0, width: 1, height: 3, direction: .all),
+                Block(id: "b2", color: .red, x: 3, y: 2, width: 1, height: 3, direction: .all)
             ],
             doors: [
                 ExitDoor(id: "d1", side: .top, index: 1, color: .blue, widthCells: 2),
@@ -35,8 +35,8 @@ public enum LevelRepository {
             gridWidth: 5,
             gridHeight: 5,
             blocks: [
-                Block(id: "b1", color: .green, x: 1, y: 2, width: 1, height: 3, direction: .vertical),
-                Block(id: "b2", color: .orange, x: 3, y: 1, width: 1, height: 3, direction: .vertical)
+                Block(id: "b1", color: .green, x: 1, y: 2, width: 1, height: 3, direction: .all),
+                Block(id: "b2", color: .orange, x: 3, y: 1, width: 1, height: 3, direction: .all)
             ],
             doors: [
                 ExitDoor(id: "d1", side: .top, index: 1, color: .green, widthCells: 2),
@@ -57,9 +57,9 @@ public enum LevelRepository {
             gridWidth: 5,
             gridHeight: 5,
             blocks: [
-                Block(id: "b1", color: .blue, x: 0, y: 0, width: 1, height: 2, direction: .vertical),
-                Block(id: "b2", color: .red, x: 2, y: 2, width: 1, height: 3, direction: .vertical),
-                Block(id: "b3", color: .yellow, x: 3, y: 1, width: 1, height: 3, direction: .vertical)
+                Block(id: "b1", color: .blue, x: 0, y: 0, width: 1, height: 2, direction: .all),
+                Block(id: "b2", color: .red, x: 2, y: 2, width: 1, height: 3, direction: .all),
+                Block(id: "b3", color: .yellow, x: 3, y: 1, width: 1, height: 3, direction: .all)
             ],
             doors: [
                 ExitDoor(id: "d1", side: .left, index: 0, color: .blue, widthCells: 2),
@@ -82,9 +82,9 @@ public enum LevelRepository {
             gridWidth: 5,
             gridHeight: 5,
             blocks: [
-                Block(id: "b1", color: .cyan, x: 1, y: 1, width: 1, height: 2, direction: .vertical, symbol: "diamond"),
-                Block(id: "b2", color: .yellow, x: 2, y: 3, width: 2, height: 1, direction: .horizontal, symbol: "star"),
-                Block(id: "b3", color: .pink, x: 3, y: 0, width: 1, height: 2, direction: .vertical, symbol: "circle")
+                Block(id: "b1", color: .cyan, x: 1, y: 1, width: 1, height: 2, direction: .all, symbol: "diamond"),
+                Block(id: "b2", color: .yellow, x: 2, y: 3, width: 2, height: 1, direction: .all, symbol: "star"),
+                Block(id: "b3", color: .pink, x: 3, y: 0, width: 1, height: 2, direction: .all, symbol: "circle")
             ],
             doors: [
                 ExitDoor(id: "d1", side: .top, index: 1, color: .cyan),
@@ -109,11 +109,11 @@ public enum LevelRepository {
             gridWidth: 6,
             gridHeight: 6,
             blocks: [
-                Block(id: "b1", color: .blue, x: 1, y: 0, width: 1, height: 3, direction: .vertical, symbol: "diamond"),
-                Block(id: "b2", color: .red, x: 2, y: 1, width: 3, height: 1, direction: .horizontal, symbol: "star"),
-                Block(id: "b3", color: .green, x: 0, y: 4, width: 3, height: 1, direction: .horizontal, symbol: "square"),
-                Block(id: "b4", color: .orange, x: 4, y: 2, width: 1, height: 3, direction: .vertical, symbol: "circle"),
-                Block(id: "b5", color: .white, x: 2, y: 3, width: 2, height: 1, direction: .horizontal, symbol: "cross")
+                Block(id: "b1", color: .blue, x: 1, y: 0, width: 1, height: 3, direction: .all, symbol: "diamond"),
+                Block(id: "b2", color: .red, x: 2, y: 1, width: 3, height: 1, direction: .all, symbol: "star"),
+                Block(id: "b3", color: .green, x: 0, y: 4, width: 3, height: 1, direction: .all, symbol: "square"),
+                Block(id: "b4", color: .orange, x: 4, y: 2, width: 1, height: 3, direction: .all, symbol: "circle"),
+                Block(id: "b5", color: .white, x: 2, y: 3, width: 2, height: 1, direction: .all, symbol: "cross")
             ],
             doors: [
                 ExitDoor(id: "d1", side: .top, index: 1, color: .blue),
@@ -137,13 +137,13 @@ public enum LevelRepository {
             gridWidth: 6,
             gridHeight: 6,
             blocks: [
-                Block(id: "b_blue", color: .blue, x: 1, y: 0, width: 1, height: 3, direction: .vertical, symbol: "diamond"),
-                Block(id: "b_white", color: .white, x: 0, y: 3, width: 1, height: 3, direction: .vertical, symbol: "cross"),
-                Block(id: "b_black", color: .black, x: 2, y: 3, width: 1, height: 3, direction: .vertical, symbol: "star"),
-                Block(id: "b_purple", color: .purple, x: 3, y: 3, width: 1, height: 3, direction: .vertical, symbol: "square"),
-                Block(id: "b_red", color: .pink, x: 5, y: 2, width: 1, height: 1, direction: .horizontal, symbol: "circle"),
-                Block(id: "b_green", color: .green, x: 4, y: 4, width: 1, height: 1, direction: .horizontal, symbol: "circle"),
-                Block(id: "b_orange", color: .orange, x: 5, y: 1, width: 1, height: 1, direction: .horizontal, symbol: "star")
+                Block(id: "b_blue", color: .blue, x: 1, y: 0, width: 1, height: 3, direction: .all, symbol: "diamond"),
+                Block(id: "b_white", color: .white, x: 0, y: 3, width: 1, height: 3, direction: .all, symbol: "cross"),
+                Block(id: "b_black", color: .black, x: 2, y: 3, width: 1, height: 3, direction: .all, symbol: "star"),
+                Block(id: "b_purple", color: .purple, x: 3, y: 3, width: 1, height: 3, direction: .all, symbol: "square"),
+                Block(id: "b_red", color: .pink, x: 5, y: 2, width: 1, height: 1, direction: .all, symbol: "circle"),
+                Block(id: "b_green", color: .green, x: 4, y: 4, width: 1, height: 1, direction: .all, symbol: "circle"),
+                Block(id: "b_orange", color: .orange, x: 5, y: 1, width: 1, height: 1, direction: .all, symbol: "star")
             ],
             doors: [
                 // Top doors
@@ -194,10 +194,10 @@ public enum LevelRepository {
         colors.shuffle(using: &rng)
 
         let blocks = [
-            Block(id: "daily_1", color: colors[0], x: 1, y: 1, width: 1, height: 3, direction: .vertical, symbol: "star"),
-            Block(id: "daily_2", color: colors[1], x: 2, y: 2, width: 2, height: 1, direction: .horizontal, symbol: "diamond"),
-            Block(id: "daily_3", color: colors[2], x: 4, y: 0, width: 1, height: 2, direction: .vertical, symbol: "circle"),
-            Block(id: "daily_4", color: colors[3], x: 0, y: 4, width: 3, height: 1, direction: .horizontal, symbol: "square")
+            Block(id: "daily_1", color: colors[0], x: 1, y: 1, width: 1, height: 3, direction: .all, symbol: "star"),
+            Block(id: "daily_2", color: colors[1], x: 2, y: 2, width: 2, height: 1, direction: .all, symbol: "diamond"),
+            Block(id: "daily_3", color: colors[2], x: 4, y: 0, width: 1, height: 2, direction: .all, symbol: "circle"),
+            Block(id: "daily_4", color: colors[3], x: 0, y: 4, width: 3, height: 1, direction: .all, symbol: "square")
         ]
 
         let doors = [
@@ -299,7 +299,7 @@ public enum LevelRepository {
                         y: chosenY,
                         width: w,
                         height: h,
-                        direction: isVertical ? .vertical : .horizontal,
+                        direction: .all,
                         symbol: symbols[i % symbols.count]
                     )
                 )

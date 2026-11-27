@@ -333,15 +333,6 @@ public struct GameBoardCanvas: View {
                 .onTapGesture {
                     if isHammerActive {
                         onHammerBlock(block.id)
-                    } else {
-                        // Quick escape tap
-                        if let res = engine.tryQuickEscape(blockId: block.id) {
-                            if res.escaped, let side = res.escapeSide {
-                                triggerEscapeEffects(block: block, side: side, cellSize: cellSize, gridStartX: gridStartX, gridStartY: gridStartY)
-                                onBlockEscaped(block, side)
-                            }
-                            onMoveMade()
-                        }
                     }
                 }
                 .gesture(
@@ -356,12 +347,13 @@ public struct GameBoardCanvas: View {
 
                             guard let limits = currentLimits else { return }
 
-                            if block.direction == .horizontal {
+                            let isHoriz = abs(value.translation.width) >= abs(value.translation.height)
+                            if isHoriz && block.direction.canMoveHorizontal {
                                 let minPixel = CGFloat(limits.minXOnBoard - block.x) * cellSize - (limits.canEscapeLeft ? cellSize * 0.95 : 0)
                                 let maxPixel = CGFloat(limits.maxXOnBoard - block.x) * cellSize + (limits.canEscapeRight ? cellSize * 0.95 : 0)
                                 dragPixelX = min(maxPixel, max(minPixel, value.translation.width))
                                 dragPixelY = 0
-                            } else if block.direction == .vertical {
+                            } else if !isHoriz && block.direction.canMoveVertical {
                                 let minPixel = CGFloat(limits.minYOnBoard - block.y) * cellSize - (limits.canEscapeTop ? cellSize * 0.95 : 0)
                                 let maxPixel = CGFloat(limits.maxYOnBoard - block.y) * cellSize + (limits.canEscapeBottom ? cellSize * 0.95 : 0)
                                 dragPixelX = 0
@@ -386,14 +378,8 @@ public struct GameBoardCanvas: View {
                             dragPixelX = 0
                             dragPixelY = 0
 
-                            if dist < 8 {
-                                if let res = engine.tryQuickEscape(blockId: block.id) {
-                                    if res.escaped, let side = res.escapeSide {
-                                        triggerEscapeEffects(block: block, side: side, cellSize: cellSize, gridStartX: gridStartX, gridStartY: gridStartY)
-                                        onBlockEscaped(block, side)
-                                    }
-                                    onMoveMade()
-                                }
+                            // If just a tap (< 10pt), do not move or escape
+                            if dist < 10 {
                                 return
                             }
 

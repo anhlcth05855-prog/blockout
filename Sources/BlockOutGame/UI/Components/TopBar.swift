@@ -9,6 +9,7 @@ public struct TopBar: View {
     public let maxMoves: Int
     public let parMoves: Int
     public let remainingSeconds: Int
+    public let onBackTapped: () -> Void
     public let onSettingsTapped: () -> Void
 
     public init(
@@ -20,6 +21,7 @@ public struct TopBar: View {
         maxMoves: Int,
         parMoves: Int,
         remainingSeconds: Int,
+        onBackTapped: @escaping () -> Void,
         onSettingsTapped: @escaping () -> Void
     ) {
         self.levelName = levelName
@@ -30,6 +32,7 @@ public struct TopBar: View {
         self.maxMoves = maxMoves
         self.parMoves = parMoves
         self.remainingSeconds = remainingSeconds
+        self.onBackTapped = onBackTapped
         self.onSettingsTapped = onSettingsTapped
     }
 
@@ -41,18 +44,32 @@ public struct TopBar: View {
 
     public var body: some View {
         VStack(spacing: 8) {
-            // Upper row: Stars, Coins, Settings
-            HStack(spacing: 10) {
+            // Upper row: Back button, Stars, Coins, Timer, Settings
+            HStack(spacing: 8) {
+                // Back to home button
+                Button(action: onBackTapped) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 13, weight: .bold))
+                        Image(systemName: "house.fill")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(Color(hex: 0x1E2142)))
+                }
+
                 // Stars pill
                 HStack(spacing: 4) {
                     Text("★")
                         .foregroundColor(Color(hex: 0xFFB800))
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: 14, weight: .bold))
                     Text("\(totalStars)")
                         .foregroundColor(.white)
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
                 }
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 8)
                 .padding(.vertical, 5)
                 .background(Capsule().fill(Color(hex: 0x1E2142)))
 
@@ -60,13 +77,13 @@ public struct TopBar: View {
                 HStack(spacing: 4) {
                     Circle()
                         .fill(Color(hex: 0xFFB800))
-                        .frame(width: 14, height: 14)
-                        .overlay(Text("¢").font(.system(size: 9, weight: .black)).foregroundColor(.black))
+                        .frame(width: 13, height: 13)
+                        .overlay(Text("¢").font(.system(size: 8, weight: .black)).foregroundColor(.black))
                     Text("\(totalCoins)")
                         .foregroundColor(.white)
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
                 }
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 8)
                 .padding(.vertical, 5)
                 .background(Capsule().fill(Color(hex: 0x1E2142)))
 
@@ -75,13 +92,13 @@ public struct TopBar: View {
                 // Timer pill
                 HStack(spacing: 4) {
                     Image(systemName: "clock.fill")
-                        .font(.system(size: 12))
+                        .font(.system(size: 11))
                         .foregroundColor(remainingSeconds < 30 ? .red : Color(hex: 0x00E5FF))
                     Text(formattedTime)
                         .foregroundColor(remainingSeconds < 30 ? .red : .white)
-                        .font(.system(size: 13, weight: .bold, design: .monospaced))
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
                 }
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 8)
                 .padding(.vertical, 5)
                 .background(Capsule().fill(Color(hex: 0x1E2142)))
 

@@ -64,6 +64,10 @@ public struct GamePlayScreen: View {
                     maxMoves: engine.maxMoves,
                     parMoves: level.parMoves,
                     remainingSeconds: remainingSeconds,
+                    onBackTapped: {
+                        soundManager.playClick()
+                        onBackToHome()
+                    },
                     onSettingsTapped: {
                         soundManager.playClick()
                         showSettings = true
@@ -246,6 +250,18 @@ public struct GamePlayScreen: View {
                         var updated = progress
                         updated.hapticEnabled = val
                         onProgressUpdated(updated)
+                    },
+                    onRestart: {
+                        soundManager.playClick()
+                        engine.reset(level: level)
+                        remainingSeconds = level.timeSeconds
+                        isHammerActive = false
+                        showSettings = false
+                    },
+                    onHome: {
+                        soundManager.playClick()
+                        showSettings = false
+                        onBackToHome()
                     },
                     onDismiss: {
                         showSettings = false
