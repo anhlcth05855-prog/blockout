@@ -310,16 +310,17 @@ public final class GameEngine: ObservableObject {
         var escaped = false
         var escapeSide: ExitSide? = nil
 
-        let escapeSensitivity: Float = 0.40
+        let escapeSensitivity: Float = 0.35
         let isHorizontalMove = abs(deltaCellsX) >= abs(deltaCellsY)
 
         // Check horizontal movement
         if isHorizontalMove && block.direction.canMoveHorizontal {
-            if (forceEscape || deltaCellsX <= -escapeSensitivity || isFling) && limits.canEscapeLeft && deltaCellsX < 0 {
+            let targetX = Float(curX) + deltaCellsX
+            if (forceEscape || (targetX <= -escapeSensitivity) || (isFling && deltaCellsX < -0.8 && curX == limits.minXOnBoard)) && limits.canEscapeLeft {
                 escaped = true
                 escapeSide = .left
                 newX = -block.width
-            } else if (forceEscape || deltaCellsX >= escapeSensitivity || isFling) && limits.canEscapeRight && deltaCellsX > 0 {
+            } else if (forceEscape || (targetX + Float(block.width) >= Float(gridWidth) + escapeSensitivity) || (isFling && deltaCellsX > 0.8 && curX == limits.maxXOnBoard)) && limits.canEscapeRight {
                 escaped = true
                 escapeSide = .right
                 newX = gridWidth
@@ -328,16 +329,16 @@ public final class GameEngine: ObservableObject {
             } else if isFling && deltaCellsX > 0 {
                 newX = limits.maxXOnBoard
             } else {
-                let targetX = Float(curX) + deltaCellsX
                 newX = max(limits.minXOnBoard, min(Int(round(targetX)), limits.maxXOnBoard))
             }
         } else if !isHorizontalMove && block.direction.canMoveVertical {
             // Check vertical movement
-            if (forceEscape || deltaCellsY <= -escapeSensitivity || isFling) && limits.canEscapeTop && deltaCellsY < 0 {
+            let targetY = Float(curY) + deltaCellsY
+            if (forceEscape || (targetY <= -escapeSensitivity) || (isFling && deltaCellsY < -0.8 && curY == limits.minYOnBoard)) && limits.canEscapeTop {
                 escaped = true
                 escapeSide = .top
                 newY = -block.height
-            } else if (forceEscape || deltaCellsY >= escapeSensitivity || isFling) && limits.canEscapeBottom && deltaCellsY > 0 {
+            } else if (forceEscape || (targetY + Float(block.height) >= Float(gridHeight) + escapeSensitivity) || (isFling && deltaCellsY > 0.8 && curY == limits.maxYOnBoard)) && limits.canEscapeBottom {
                 escaped = true
                 escapeSide = .bottom
                 newY = gridHeight
@@ -346,7 +347,6 @@ public final class GameEngine: ObservableObject {
             } else if isFling && deltaCellsY > 0 {
                 newY = limits.maxYOnBoard
             } else {
-                let targetY = Float(curY) + deltaCellsY
                 newY = max(limits.minYOnBoard, min(Int(round(targetY)), limits.maxYOnBoard))
             }
         }

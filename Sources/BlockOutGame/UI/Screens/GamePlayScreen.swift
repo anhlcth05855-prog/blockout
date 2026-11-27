@@ -73,7 +73,6 @@ public struct GamePlayScreen: View {
                         showSettings = true
                     }
                 )
-                .padding(.horizontal, 16)
                 .padding(.top, 4)
 
                 Spacer(minLength: 4)

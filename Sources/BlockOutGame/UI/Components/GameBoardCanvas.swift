@@ -36,14 +36,20 @@ public struct GameBoardCanvas: View {
 
     @State private var activeBlockId: String? = nil
     @State private var currentLimits: DragLimits? = nil
+    @State private var lockedDragAxis: DragAxis? = nil
     @State private var dragPixelX: CGFloat = 0
     @State private var dragPixelY: CGFloat = 0
+
+    private enum DragAxis {
+        case horizontal
+        case vertical
+    }
 
     @State private var particles: [Particle] = []
     @State private var floatingScores: [FloatingScore] = []
     @State private var chevronPulse: CGFloat = 0
 
-    private let doorDepth: CGFloat = 24
+    private let doorDepth: CGFloat = 26
 
     public init(
         engine: GameEngine,
@@ -65,13 +71,14 @@ public struct GameBoardCanvas: View {
 
     public var body: some View {
         GeometryReader { proxy in
-            // Bound strictly to square so it never overflows vertical or horizontal bounds
-            let pad: CGFloat = 16
-            let availW = max(100, proxy.size.width - pad * 2)
-            let availH = max(100, proxy.size.height - pad * 2)
-            let boardSize = min(availW, availH)
+            // Maximize board size to screen width and available vertical space
+            let horizontalMargin: CGFloat = 16
+            let verticalMargin: CGFloat = 8
+            let maxBoardW = max(240, proxy.size.width - horizontalMargin * 2)
+            let maxBoardH = max(240, proxy.size.height - verticalMargin * 2)
+            let boardSize = min(maxBoardW, maxBoardH)
 
-            let doorMargin: CGFloat = doorDepth + 8
+            let doorMargin: CGFloat = doorDepth + 6
             let gridInnerSize = boardSize - doorMargin * 2
             let cols = CGFloat(max(1, engine.gridWidth))
             let rows = CGFloat(max(1, engine.gridHeight))
@@ -145,14 +152,14 @@ public struct GameBoardCanvas: View {
     // MARK: - Board Frame Layer
     @ViewBuilder
     private func boardFrameLayer(gridStartX: CGFloat, gridStartY: CGFloat, gridW: CGFloat, gridH: CGFloat) -> some View {
-        let framePadding = doorDepth + 6
+        let framePadding = doorDepth + 5
         let frameX = gridStartX - framePadding
         let frameY = gridStartY - framePadding
         let frameW = gridW + framePadding * 2
         let frameH = gridH + framePadding * 2
 
         // Outer tubular frame
-        RoundedRectangle(cornerRadius: 24, style: .continuous)
+        RoundedRectangle(cornerRadius: 28, style: .continuous)
             .fill(
                 LinearGradient(
                     colors: [Color(hex: 0x1E233D), Color(hex: 0x141829)],
@@ -161,7 +168,7 @@ public struct GameBoardCanvas: View {
                 )
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .strokeBorder(Color(hex: 0x3A4468), lineWidth: 2)
             )
             .shadow(color: Color.black.opacity(0.55), radius: 12, x: 0, y: 6)
@@ -169,7 +176,7 @@ public struct GameBoardCanvas: View {
             .offset(x: frameX, y: frameY)
 
         // Inner board base plate
-        RoundedRectangle(cornerRadius: 16, style: .continuous)
+        RoundedRectangle(cornerRadius: 18, style: .continuous)
             .fill(Color(hex: 0x333E65))
             .frame(width: gridW + 4, height: gridH + 4)
             .offset(x: gridStartX - 2, y: gridStartY - 2)
@@ -242,19 +249,19 @@ public struct GameBoardCanvas: View {
 
             // Animated directional arrow(s)
             if isHorizontal {
-                HStack(spacing: 4) {
+                HStack(spacing: 5) {
                     ForEach(0..<max(1, door.widthCells), id: \.self) { _ in
                         Image(systemName: arrow)
-                            .font(.system(size: 10, weight: .black))
+                            .font(.system(size: 13, weight: .black))
                             .foregroundColor(.white)
                             .offset(y: door.side == .top ? -chevronPulse : chevronPulse)
                     }
                 }
             } else {
-                VStack(spacing: 4) {
+                VStack(spacing: 5) {
                     ForEach(0..<max(1, door.widthCells), id: \.self) { _ in
                         Image(systemName: arrow)
-                            .font(.system(size: 10, weight: .black))
+                            .font(.system(size: 13, weight: .black))
                             .foregroundColor(.white)
                             .offset(x: door.side == .left ? -chevronPulse : chevronPulse)
                     }
@@ -323,6 +330,7 @@ public struct GameBoardCanvas: View {
             let bh = CGFloat(block.height) * cellSize - 5
 
             legoBlockView(block: block, width: bw, height: bh, cellSize: cellSize)
+                .contentShape(Rectangle())
                 .frame(width: bw, height: bh)
                 .offset(x: bx, y: by)
                 .scaleEffect(block.isEscaped ? 0.05 : (isCurrent ? 1.03 : 1.0))
@@ -336,24 +344,45 @@ public struct GameBoardCanvas: View {
                     }
                 }
                 .gesture(
-                    DragGesture(minimumDistance: 4)
+                    DragGesture(minimumDistance: 3)
                         .onChanged { value in
                             guard !isHammerActive && !block.isEscaped else { return }
 
                             if activeBlockId != block.id {
                                 activeBlockId = block.id
                                 currentLimits = engine.calculateLimits(block: block)
+                                lockedDragAxis = nil
                             }
 
                             guard let limits = currentLimits else { return }
 
-                            let isHoriz = abs(value.translation.width) >= abs(value.translation.height)
-                            if isHoriz && block.direction.canMoveHorizontal {
+                            // Lock axis on initial movement beyond threshold to avoid frame-by-frame flipping
+                            if lockedDragAxis == nil {
+                                let dx = abs(value.translation.width)
+                                let dy = abs(value.translation.height)
+                                if dx > 3 || dy > 3 {
+                                    if block.direction == .horizontal {
+                                        lockedDragAxis = .horizontal
+                                    } else if block.direction == .vertical {
+                                        lockedDragAxis = .vertical
+                                    } else {
+                                        lockedDragAxis = dx >= dy ? .horizontal : .vertical
+                                    }
+                                }
+                            }
+
+                            guard let axis = lockedDragAxis else { return }
+
+                            switch axis {
+                            case .horizontal:
+                                guard block.direction.canMoveHorizontal else { return }
                                 let minPixel = CGFloat(limits.minXOnBoard - block.x) * cellSize - (limits.canEscapeLeft ? cellSize * 0.95 : 0)
                                 let maxPixel = CGFloat(limits.maxXOnBoard - block.x) * cellSize + (limits.canEscapeRight ? cellSize * 0.95 : 0)
                                 dragPixelX = min(maxPixel, max(minPixel, value.translation.width))
                                 dragPixelY = 0
-                            } else if !isHoriz && block.direction.canMoveVertical {
+
+                            case .vertical:
+                                guard block.direction.canMoveVertical else { return }
                                 let minPixel = CGFloat(limits.minYOnBoard - block.y) * cellSize - (limits.canEscapeTop ? cellSize * 0.95 : 0)
                                 let maxPixel = CGFloat(limits.maxYOnBoard - block.y) * cellSize + (limits.canEscapeBottom ? cellSize * 0.95 : 0)
                                 dragPixelX = 0
@@ -364,6 +393,7 @@ public struct GameBoardCanvas: View {
                             guard !isHammerActive && !block.isEscaped else {
                                 activeBlockId = nil
                                 currentLimits = nil
+                                lockedDragAxis = nil
                                 dragPixelX = 0
                                 dragPixelY = 0
                                 return
@@ -375,17 +405,18 @@ public struct GameBoardCanvas: View {
 
                             activeBlockId = nil
                             currentLimits = nil
+                            lockedDragAxis = nil
                             dragPixelX = 0
                             dragPixelY = 0
 
-                            // If just a tap (< 10pt), do not move or escape
-                            if dist < 10 {
+                            // If just a tap (< 6pt), do not move or escape
+                            if dist < 6 {
                                 return
                             }
 
                             let deltaX = Float(finalX / cellSize)
                             let deltaY = Float(finalY / cellSize)
-                            let isFling = abs(value.velocity.width) > 400 || abs(value.velocity.height) > 400
+                            let isFling = abs(value.velocity.width) > 350 || abs(value.velocity.height) > 350
 
                             if let res = engine.applyMove(blockId: block.id, deltaCellsX: deltaX, deltaCellsY: deltaY, isFling: isFling) {
                                 if res.escaped, let side = res.escapeSide {

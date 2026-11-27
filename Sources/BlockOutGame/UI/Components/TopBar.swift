@@ -68,46 +68,55 @@ public struct TopBar: View {
                     Text("\(totalStars)")
                         .foregroundColor(.white)
                         .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 5)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
                 .background(Capsule().fill(Color(hex: 0x1E2142)))
+                .fixedSize(horizontal: true, vertical: false)
 
                 // Coins pill
                 HStack(spacing: 4) {
                     Circle()
                         .fill(Color(hex: 0xFFB800))
-                        .frame(width: 13, height: 13)
-                        .overlay(Text("¢").font(.system(size: 8, weight: .black)).foregroundColor(.black))
+                        .frame(width: 14, height: 14)
+                        .overlay(Text("¢").font(.system(size: 9, weight: .black)).foregroundColor(.black))
                     Text("\(totalCoins)")
                         .foregroundColor(.white)
                         .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 5)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
                 .background(Capsule().fill(Color(hex: 0x1E2142)))
+                .fixedSize(horizontal: true, vertical: false)
 
-                Spacer()
+                Spacer(minLength: 8)
 
                 // Timer pill
                 HStack(spacing: 4) {
                     Image(systemName: "clock.fill")
-                        .font(.system(size: 11))
+                        .font(.system(size: 12))
                         .foregroundColor(remainingSeconds < 30 ? .red : Color(hex: 0x00E5FF))
                     Text(formattedTime)
                         .foregroundColor(remainingSeconds < 30 ? .red : .white)
-                        .font(.system(size: 12, weight: .bold, design: .monospaced))
+                        .font(.system(size: 13, weight: .bold, design: .monospaced))
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 5)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
                 .background(Capsule().fill(Color(hex: 0x1E2142)))
+                .fixedSize(horizontal: true, vertical: false)
 
                 // Settings button
                 Button(action: onSettingsTapped) {
                     Image(systemName: "gearshape.fill")
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(.white)
-                        .frame(width: 32, height: 32)
+                        .frame(width: 34, height: 34)
                         .background(Circle().fill(Color(hex: 0x1E2142)))
                 }
             }
@@ -118,6 +127,7 @@ public struct TopBar: View {
                     Text(levelName)
                         .font(.system(size: 16, weight: .black, design: .rounded))
                         .foregroundColor(.white)
+                        .lineLimit(1)
 
                     Text(difficulty)
                         .font(.system(size: 10, weight: .heavy, design: .rounded))
@@ -139,6 +149,8 @@ public struct TopBar: View {
                             .font(.system(size: 12, weight: .semibold, design: .rounded))
                             .foregroundColor(.white.opacity(0.4))
                     }
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
 
                     // 3-star thresholds indicator
                     HStack(spacing: 3) {
